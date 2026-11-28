@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ByBid — быстрый автоаукцион</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="logo" href="/">BY<span>BID</span></a>
+      <div class="connection">
+        <span id="connection-dot" class="dot"></span>
+        <span id="connection-text">Подключение...</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">АВТОАУКЦИОН В РЕАЛЬНОМ ВРЕМЕНИ</p>
+          <h1>Твоя ставка.<br />Твой автомобиль.</h1>
+          <p class="hero-text">Выбери лот и повысь цену. Все участники увидят новую ставку сразу.</p>
+        </div>
+        <div class="participant-card">
+          <label for="bidder">Ваше имя для торгов</label>
+          <input id="bidder" placeholder="Например, Алексей" minlength="2" maxlength="30" required />
+          <small>Без регистрации и пароля</small>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <div>
+          <h2>Сейчас на торгах</h2>
+          <p><span id="lots-count">0</span> автомобиля · обновление онлайн</p>
+        </div>
+        <button id="toggle-form" class="button button-dark" type="button">+ Добавить лот</button>
+      </section>
+
+      <form id="lot-form" class="lot-form hidden">
+        <label>Марка и модель<input name="title" placeholder="Toyota Camry" maxlength="60" required /></label>
+        <label>Год<input name="year" type="number" value="2020" min="1950" max="2100" required /></label>
+        <label>Начальная цена, ₽<input name="startPrice" type="number" value="500000" min="1000" required /></label>
+        <button class="button button-yellow" type="submit">Выставить на 5 минут</button>
+      </form>
+
+      <p id="message" class="message" role="status"></p>
+      <section id="lots" class="lots"></section>
+      <p id="empty" class="empty hidden">Пока нет лотов. Добавьте первый автомобиль.</p>
+    </main>
+
+    <template id="lot-template">
+      <article class="lot-card">
+        <div class="lot-topline">
+          <span class="live-badge">LIVE</span>
+          <span class="lot-year"></span>
+        </div>
+        <h3 class="lot-title"></h3>
+        <div class="price-block">
+          <span>Текущая ставка</span>
+          <strong class="lot-price"></strong>
+        </div>
+        <div class="lot-info">
+          <div><span>Лидер</span><strong class="lot-leader"></strong></div>
+          <div><span>До конца</span><strong class="lot-timer"></strong></div>
+        </div>
+        <form class="bid-form">
+          <input name="amount" type="number" min="1" aria-label="Ваша ставка" required />
+          <button class="button button-dark" type="submit">Ставка</button>
+        </form>
+        <details class="history">
+          <summary>Последние ставки</summary>
+          <ul class="history-list"></ul>
+        </details>
+      </article>
+    </template>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/client.js"></script>
+  </body>
+</html>
